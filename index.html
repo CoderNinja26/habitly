@@ -1,1 +1,170 @@
 <h1>HABITLY UDAYSINGH RAJPUT</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>HabitFlow — Build better days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Habitly Udaysingh">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>habit<span class="brand-accent">flow</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-link" data-view="habits"><span class="nav-icon">◷</span> My habits</button>
+        <button class="nav-link" data-view="progress"><span class="nav-icon">▥</span> Progress</button>
+        <button class="nav-link" data-view="quotes"><span class="nav-icon">❝</span> Quotes <span class="nav-count" id="favoriteCount">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-spark">✦</div>
+          <strong>Small steps, big change.</strong>
+          <p>Consistency turns goals into your lifestyle.</p>
+        </div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-row">
+          <div class="avatar">Y</div>
+          <div><strong>Your space</strong><small>Personal workspace</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="today-chip"><span class="live-dot"></span><span id="topDate"></span></div>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">☾</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="greeting">YOUR DAILY RESET</p>
+            <h1>Make today <span class="text-gradient">count.</span></h1>
+            <p class="subheading">A little progress each day adds up to remarkable results.</p>
+          </div>
+          <button class="primary-button" id="addHabitTop"><span>＋</span> Add a habit</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon purple">✦</span><span class="stat-caption">TODAY'S PROGRESS</span></div>
+            <div class="stat-value"><span id="todayPercent">0</span><small>%</small></div>
+            <div class="progress-track"><div class="progress-fill purple-fill" id="todayProgressBar"></div></div>
+            <p class="stat-foot"><strong id="todayDone">0 of 0</strong> habits completed</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon orange">♨</span><span class="stat-caption">CURRENT BEST STREAK</span></div>
+            <div class="stat-value"><span id="bestStreak">0</span><small> days</small></div>
+            <p class="stat-foot">Keep showing up for yourself.</p>
+            <div class="streak-decoration">✦ ✦ ✦</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">TOTAL CHECK-INS</span></div>
+            <div class="stat-value" id="totalChecks">0</div>
+            <p class="stat-foot">Every check-in is a win.</p>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel habits-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">YOUR ROUTINE</p><h2>Today's habits <span class="date-inline" id="todayLabel"></span></h2></div>
+              <button class="text-button" data-goto="habits">View all <span>→</span></button>
+            </div>
+            <div class="habit-list" id="todayHabitList"></div>
+            <div class="empty-state hidden" id="emptyHabits">
+              <div class="empty-icon">✦</div><h3>Your first habit starts here</h3>
+              <p>Add one small thing you want to do consistently.</p>
+              <button class="primary-button" id="emptyAdd">＋ Create a habit</button>
+            </div>
+          </section>
+          <section class="panel quote-panel">
+            <div class="quote-top"><span class="eyebrow">A THOUGHT FOR TODAY</span><span class="quote-spark">✧</span></div>
+            <div class="quote-mark">“</div>
+            <blockquote id="dailyQuote">Great things are done by a series of small things brought together.</blockquote>
+            <p class="quote-author" id="dailyAuthor">— Vincent van Gogh</p>
+            <div class="quote-actions">
+              <button class="icon-button quote-action" id="newQuote" title="New quote">↻</button>
+              <button class="icon-button quote-action" id="saveDailyQuote" title="Save quote">♡</button>
+            </div>
+            <div class="quote-bottom"><span>YOUR DAILY DOSE OF FOCUS</span><span>✦</span></div>
+          </section>
+        </div>
+
+        <section class="panel week-panel">
+          <div class="panel-heading"><div><p class="eyebrow">STAY IN THE LOOP</p><h2>This week</h2></div><button class="text-button" data-goto="progress">See analytics <span>→</span></button></div>
+          <div class="week-days" id="weekDays"></div>
+        </section>
+      </section>
+
+      <section class="view" id="habitsView">
+        <div class="page-heading"><div><p class="eyebrow">YOUR PERSONAL ROUTINE</p><h1>My habits</h1><p class="subheading">Build a routine that supports the person you want to become.</p></div><button class="primary-button" id="addHabitPage">＋ Add a habit</button></div>
+        <div class="filter-row"><div class="filter-pills"><button class="filter-pill active" data-filter="all">All habits</button><button class="filter-pill" data-filter="active">In progress</button><button class="filter-pill" data-filter="done">Completed today</button></div><span class="muted" id="habitCountLabel">0 habits</span></div>
+        <div class="all-habits-grid" id="allHabitsGrid"></div>
+      </section>
+
+      <section class="view" id="progressView">
+        <div class="page-heading"><div><p class="eyebrow">YOUR GROWTH, VISUALIZED</p><h1>Progress</h1><p class="subheading">Look how far you've come. Every little win matters.</p></div><div class="period-switch"><button class="active" data-period="week">Week</button><button data-period="month">Month</button></div></div>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">↗</span><span class="stat-caption">COMPLETION RATE</span></div><div class="stat-value"><span id="periodRate">0</span><small>%</small></div><p class="stat-foot" id="periodLabel">This week</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">CHECK-INS</span></div><div class="stat-value" id="periodChecks">0</div><p class="stat-foot">Habits completed in this period</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">♨</span><span class="stat-caption">LONGEST STREAK</span></div><div class="stat-value"><span id="longestStreak">0</span><small> days</small></div><p class="stat-foot">Your personal record</p></article>
+        </div>
+        <div class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">CONSISTENCY OVER TIME</p><h2 id="chartTitle">Weekly activity</h2></div><span class="chart-legend"><i></i> Completed habits</span></div><div class="bar-chart" id="barChart"></div></div>
+        <div class="panel heatmap-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR CONSISTENCY</p><h2>Activity calendar</h2></div><span class="muted">Last 12 weeks</span></div><div class="heatmap-wrap"><div class="heatmap-days"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="heatmap" id="heatmap"></div></div><div class="heat-legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div></div>
+      </section>
+
+      <section class="view" id="quotesView">
+        <div class="page-heading"><div><p class="eyebrow">WORDS TO MOVE YOU</p><h1>Motivation corner</h1><p class="subheading">A few words can change the way you see your day.</p></div><button class="primary-button" id="randomQuote">↻ New quote</button></div>
+        <div class="featured-quote panel"><span class="featured-spark">✧</span><p class="eyebrow">A LITTLE INSPIRATION</p><div class="featured-quote-text" id="featuredQuote"></div><div class="featured-quote-footer"><span id="featuredAuthor"></span><button class="save-quote-button" id="saveFeatured">♡ Save quote</button></div></div>
+        <div class="panel favorites-panel"><div class="panel-heading"><div><p class="eyebrow">KEEP WHAT INSPIRES YOU</p><h2>Favorite quotes</h2></div><span class="muted" id="favoriteLabel">0 saved</span></div><div class="favorites-list" id="favoritesList"></div></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p class="subheading">Set up HabitFlow to work the way you do.</p></div></div>
+        <div class="settings-layout">
+          <div class="panel setting-card"><div class="setting-icon">☼</div><div class="setting-copy"><h3>Appearance</h3><p>Choose a comfortable look for your workspace.</p></div><button class="secondary-button" id="settingsTheme">Switch theme</button></div>
+          <div class="panel setting-card"><div class="setting-icon">♧</div><div class="setting-copy"><h3>Daily reminders</h3><p>Get a browser notification to check in with your habits.</p><small id="notificationStatus">Notification permission not requested.</small></div><button class="secondary-button" id="enableNotifications">Enable reminders</button></div>
+          <div class="panel setting-card"><div class="setting-icon">◷</div><div class="setting-copy"><h3>Reminder time</h3><p>Choose when you'd like your daily reminder.</p></div><input type="time" id="reminderTime" value="20:00" class="time-input"></div>
+          <div class="panel setting-card danger-setting"><div class="setting-icon">⌫</div><div class="setting-copy"><h3>Reset your data</h3><p>Delete all habits, check-ins and saved quotes from this browser.</p></div><button class="danger-button" id="resetData">Reset data</button></div>
+        </div>
+        <p class="settings-note">Your data is saved in this browser using LocalStorage. It is not synced between devices.</p>
+      </section>
+      <footer class="footer"><span>Made for your next small win.</span><span>HABITFLOW <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="habitModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">MAKE IT A ROUTINE</p><h2 id="modalTitle">Create a habit</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="habitForm">
+        <label class="field-label" for="habitName">Habit name</label><input id="habitName" class="text-input" maxlength="42" placeholder="e.g. Read for 20 minutes" required />
+        <label class="field-label">Choose an icon</label><div class="icon-choices" id="iconChoices"><button type="button" class="chosen" data-icon="📚">📚</button><button type="button" data-icon="💧">💧</button><button type="button" data-icon="🏃">🏃</button><button type="button" data-icon="🧘">🧘</button><button type="button" data-icon="✍️">✍️</button><button type="button" data-icon="🥗">🥗</button><button type="button" data-icon="💤">💤</button><button type="button" data-icon="🎯">🎯</button></div>
+        <label class="field-label" for="habitFrequency">Frequency</label><select id="habitFrequency" class="text-input"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option></select>
+        <label class="field-label">Color</label><div class="color-choices"><button type="button" class="color-dot selected" data-color="violet" style="--dot:#8b7cf6"></button><button type="button" class="color-dot" data-color="blue" style="--dot:#65a6ed"></button><button type="button" class="color-dot" data-color="green" style="--dot:#61c5a0"></button><button type="button" class="color-dot" data-color="orange" style="--dot:#f3a66d"></button><button type="button" class="color-dot" data-color="pink" style="--dot:#e88ab7"></button></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button" id="saveHabit">Save habit</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
