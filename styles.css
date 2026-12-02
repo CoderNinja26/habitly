@@ -1,38 +1,51 @@
 * {
     box-sizing:border-box
 }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --bg:#f7f8fc;
-    --surface:#fff;
-    --surface-2:#fbfbfe;
-    --text:#202238;
-    --muted:#8b8fa5;
-    --line:#eceef5;
-    --purple:#8174ed;
-    --purple-dark:#6f62df;
-    --purple-soft:#f0efff;
-    --green:#55b994;
-    --orange:#eea365;
-    --shadow:0 10px 35px rgba(39,43,77,.045);
-    --radius:18px
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --teal-dark: #0F988B;
+    --teal-soft: #DFF8F4;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --text: #0B1F3A;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --purple: #14B8A6;
+    --purple-dark: #0F988B;
+    --purple-soft: #DFF8F4;
+    --green: #14B8A6;
+    --orange: #F59E0B;
+    --shadow: 0 4px 16px rgba(11, 31, 58, 0.07);
+    --radius: 12px;
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
 }
+
 body.dark {
-    --bg:#141522;
-    --surface:#1d1f30;
-    --surface-2:#222437;
-    --text:#f0f1fa;
-    --muted:#a1a5bc;
-    --line:#303248;
-    --purple:#a49aff;
-    --purple-dark:#9385f4;
-    --purple-soft:#302d4d;
-    --shadow:0 10px 35px rgba(0,0,0,.12)
+    --bg: #0A1626;
+    --surface: #12243A;
+    --surface-2: #1A3048;
+    --text: #F1F5F9;
+    --muted: #A8B7C8;
+    --line: #29415A;
+    --purple: #2DD4BF;
+    --purple-dark: #14B8A6;
+    --purple-soft: #153F43;
+    --green: #2DD4BF;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
 }
+
 body {
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:'DM Sans',sans-serif;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     transition:background .25s,color .25s
 }
 button,input,select {
@@ -50,7 +63,7 @@ button {
     inset:0 auto 0 0;
     background:var(--surface);
     border-right:1px solid var(--line);
-    padding:29px 19px 18px;
+    padding:32px 16px 16px;
     display:flex;
     flex-direction:column;
     z-index:5;
@@ -61,7 +74,7 @@ button {
     align-items:center;
     gap:11px;
     color:var(--text);
-    font:800 21px Manrope,sans-serif;
+    font:800 21px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     letter-spacing:-1px;
     text-decoration:none;
     padding:0 10px 43px
@@ -72,7 +85,7 @@ button {
 .brand-mark {
     width:27px;
     height:27px;
-    border-radius:9px;
+    border-radius:8px;
     background:var(--purple);
     display:flex;
     align-items:flex-end;
@@ -105,7 +118,7 @@ button {
 }
 .nav {
     display:grid;
-    gap:6px
+    gap:8px
 }
 .nav-link {
     border:0;
@@ -117,7 +130,7 @@ button {
     gap:13px;
     text-align:left;
     padding:12px;
-    border-radius:11px;
+    border-radius:12px;
     font-size:13px;
     font-weight:600;
     transition:.2s
@@ -146,17 +159,17 @@ button {
     margin-top:auto
 }
 .sidebar-tip {
-    background:linear-gradient(145deg,#f0efff,#f7f5ff);
-    border-radius:15px;
+    background:linear-gradient(145deg,#DFF8F4,#F0FDFA);
+    border-radius:12px;
     padding:17px;
     margin:0 2px 19px;
-    color:#514b91;
+    color:#0B5D57;
     position:relative;
     overflow:hidden
 }
 .dark .sidebar-tip {
-    background:#302d4d;
-    color:#d4d0ff
+    background:#153F43;
+    color:#B9F3EA
 }
 .tip-spark {
     font-size:21px;
@@ -174,7 +187,7 @@ button {
 .profile-row {
     border-top:1px solid var(--line);
     margin-top:14px;
-    padding:17px 4px 0;
+    padding:16px 8px 0;
     display:flex;
     align-items:center;
     gap:10px
@@ -182,7 +195,7 @@ button {
 .avatar {
     width:33px;
     height:33px;
-    border-radius:11px;
+    border-radius:12px;
     background:#f8d9c9;
     color:#a66d4f;
     display:grid;
@@ -220,7 +233,7 @@ button {
 }
 .breadcrumb span {
     padding:0 10px;
-    color:#c2c4d0
+    color:#94A3B8
 }
 .breadcrumb strong {
     color:var(--text);
@@ -251,7 +264,7 @@ button {
     color:var(--text);
     width:35px;
     height:35px;
-    border-radius:11px;
+    border-radius:12px;
     font-size:17px;
     display:grid;
     place-items:center
@@ -291,12 +304,13 @@ button {
     margin:0 0 9px
 }
 .welcome-row h1,.page-heading h1 {
-    font:800 31px Manrope,sans-serif;
+    color:var(--text);
+    font:800 31px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     letter-spacing:-1.4px;
     margin:0
 }
 .text-gradient {
-    background:linear-gradient(100deg,#8174ed,#b18bea);
+    background:linear-gradient(100deg,#0B1F3A,#14B8A6);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent
@@ -308,13 +322,13 @@ button {
 }
 .primary-button {
     border:0;
-    border-radius:10px;
+    border-radius:12px;
     padding:11px 16px;
     background:var(--purple);
     color:white;
     font-size:11px;
     font-weight:700;
-    box-shadow:0 6px 14px #8174ed25;
+    box-shadow:0 6px 14px #14B8A625;
     transition:.2s
 }
 .primary-button:hover {
@@ -339,7 +353,7 @@ button {
     box-shadow:var(--shadow)
 }
 .stat-card {
-    padding:18px 20px;
+    padding:16px;
     position:relative;
     overflow:hidden;
     min-height:146px
@@ -352,22 +366,22 @@ button {
 .stat-icon {
     width:27px;
     height:27px;
-    border-radius:9px;
+    border-radius:8px;
     display:grid;
     place-items:center;
     font-size:14px
 }
 .stat-icon.purple {
-    background:#f0efff;
-    color:#8478eb
+    background:#DFF8F4;
+    color:#14B8A6
 }
 .stat-icon.orange {
     background:#fff2e7;
     color:#e99a5c
 }
 .stat-icon.green {
-    background:#e9f8f1;
-    color:#52b88e
+    background:#DFF8F4;
+    color:#0F988B
 }
 .stat-caption {
     font-size:8px;
@@ -376,12 +390,12 @@ button {
     font-weight:800
 }
 .stat-value {
-    font:800 29px Manrope,sans-serif;
+    font:800 29px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     letter-spacing:-1px;
     margin:13px 0 6px
 }
 .stat-value small {
-    font:600 11px 'DM Sans';
+    font:600 11px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     color:var(--muted);
     letter-spacing:0
 }
@@ -396,17 +410,17 @@ button {
 .progress-track {
     height:5px;
     background:var(--line);
-    border-radius:9px;
+    border-radius:8px;
     overflow:hidden
 }
 .progress-fill {
     height:100%;
     width:0;
-    border-radius:9px;
+    border-radius:8px;
     transition:width .4s
 }
 .purple-fill {
-    background:linear-gradient(90deg,#8d80f3,#b29bf6)
+    background:linear-gradient(90deg,#14B8A6,#5EEAD4)
 }
 .streak-decoration {
     position:absolute;
@@ -430,7 +444,7 @@ button {
     display:block;
     width:5px;
     border-radius:5px;
-    background:#8bd4b7;
+    background:#14B8A6;
     height:40%
 }
 .mini-bars i:nth-child(2) {
@@ -471,12 +485,13 @@ button {
     margin-bottom:6px
 }
 .panel h2 {
-    font:700 16px Manrope,sans-serif;
+    color:var(--text);
+    font:700 16px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     letter-spacing:-.4px;
     margin:0
 }
 .date-inline {
-    font:500 10px 'DM Sans';
+    font:500 10px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     color:var(--muted);
     margin-left:7px;
     letter-spacing:0
@@ -541,8 +556,8 @@ button {
 .check-button {
     width:27px;
     height:27px;
-    border:1.5px solid #dfe1eb;
-    border-radius:9px;
+    border:1.5px solid #CBD5E1;
+    border-radius:8px;
     background:transparent;
     color:white;
     font-size:14px;
@@ -555,7 +570,7 @@ button {
     border-color:var(--purple)
 }
 .quote-panel {
-    background:linear-gradient(145deg,#f3f1ff,#fbfaff);
+    background:linear-gradient(145deg,#E6FFFB,#F0FDFA);
     border:0;
     position:relative;
     overflow:hidden;
@@ -563,8 +578,8 @@ button {
     color:#37345d
 }
 .dark .quote-panel {
-    background:linear-gradient(145deg,#302d4d,#24243a);
-    color:#eeeaff
+    background:linear-gradient(145deg,#153F43,#24243a);
+    color:#F0FDFA
 }
 .quote-top {
     display:flex;
@@ -572,16 +587,16 @@ button {
 }
 .quote-spark {
     font-size:20px;
-    color:#a39af1
+    color:#5EEAD4
 }
 .quote-mark {
     font:800 62px Georgia;
-    color:#b3aaf7;
+    color:#99F6E4;
     height:53px;
     margin-top:9px
 }
 .quote-panel blockquote {
-    font:700 17px Manrope,sans-serif;
+    font:700 17px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     line-height:1.55;
     margin:0;
     letter-spacing:-.4px;
@@ -589,7 +604,7 @@ button {
 }
 .quote-author {
     font-size:10px;
-    color:#8580a7;
+    color:#64748B;
     margin-top:13px
 }
 .quote-actions {
@@ -598,28 +613,28 @@ button {
     margin-top:16px
 }
 .quote-action {
-    border:1px solid #e2defb;
+    border:1px solid #B9F3EA;
     background:#ffffff9c;
-    color:#7770bb;
+    color:#0F988B;
     width:31px;
     height:31px
 }
 .quote-action.saved {
-    background:#e9e5ff;
-    color:#6d60d8
+    background:#DFF8F4;
+    color:#0F988B
 }
 .quote-bottom {
     position:absolute;
     bottom:17px;
     left:20px;
     right:20px;
-    border-top:1px solid #dcd8f1;
+    border-top:1px solid #B9F3EA;
     padding-top:12px;
     display:flex;
     justify-content:space-between;
     font-size:7px;
     letter-spacing:1.1px;
-    color:#9993bd
+    color:#64748B
 }
 .week-panel {
     margin-bottom:20px
@@ -669,7 +684,7 @@ button {
     color:var(--purple)
 }
 .empty-state h3 {
-    font:700 14px Manrope;
+    font:700 14px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     margin:9px 0 5px
 }
 .empty-state p {
@@ -694,7 +709,7 @@ button {
     gap:5px;
     background:var(--surface-2);
     border:1px solid var(--line);
-    border-radius:10px;
+    border-radius:12px;
     padding:4px
 }
 .filter-pill,.period-switch button {
@@ -724,7 +739,7 @@ button {
     padding:17px;
     background:var(--surface);
     border:1px solid var(--line);
-    border-radius:16px;
+    border-radius:12px;
     box-shadow:var(--shadow)
 }
 .habit-card-top {
@@ -836,7 +851,7 @@ button {
 .bar-fill {
     width:100%;
     height:0;
-    background:linear-gradient(180deg,#b3a8fa,#8174ed);
+    background:linear-gradient(180deg,#5EEAD4,#14B8A6);
     border-radius:7px 7px 2px 2px;
     transition:height .35s
 }
@@ -879,16 +894,16 @@ button {
     background:var(--line)
 }
 .level-1 {
-    background:#dcd8ff
+    background:#CCFBF1
 }
 .level-2 {
-    background:#b9afff
+    background:#99F6E4
 }
 .level-3 {
-    background:#9788f5
+    background:#2DD4BF
 }
 .level-4 {
-    background:#6f62df
+    background:#0F988B
 }
 .heat-legend {
     display:flex;
@@ -905,7 +920,7 @@ button {
     border-radius:3px
 }
 .featured-quote {
-    background:linear-gradient(125deg,#8174ed,#a48bec);
+    background:linear-gradient(125deg,#0B1F3A,#14B8A6);
     color:white;
     padding:29px 33px;
     position:relative;
@@ -914,7 +929,7 @@ button {
     min-height:215px
 }
 .featured-quote .eyebrow {
-    color:#e4e0ff
+    color:#D9FFFA
 }
 .featured-spark {
     position:absolute;
@@ -924,7 +939,7 @@ button {
     opacity:.3
 }
 .featured-quote-text {
-    font:700 23px Manrope,sans-serif;
+    font:700 23px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     line-height:1.4;
     max-width:700px;
     margin:22px 0
@@ -955,7 +970,7 @@ button {
     padding:14px
 }
 .favorite-item p {
-    font:600 11px Manrope;
+    font:600 11px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     line-height:1.5;
     margin:0 0 10px
 }
@@ -1018,7 +1033,7 @@ button {
     border:1px solid var(--line);
     background:var(--surface-2);
     color:var(--text);
-    border-radius:9px;
+    border-radius:8px;
     padding:9px 12px;
     font-size:10px;
     font-weight:600;
@@ -1083,7 +1098,8 @@ button {
     margin-bottom:20px
 }
 .modal h2 {
-    font:800 21px Manrope;
+    color:var(--text);
+    font:800 21px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     margin:0;
     letter-spacing:-.6px
 }
@@ -1100,7 +1116,7 @@ button {
     border:1px solid var(--line);
     background:var(--surface-2);
     color:var(--text);
-    border-radius:9px;
+    border-radius:8px;
     padding:11px 12px;
     font-size:11px;
     outline:none
@@ -1118,7 +1134,7 @@ button {
     height:37px;
     border:1px solid var(--line);
     background:var(--surface-2);
-    border-radius:10px;
+    border-radius:12px;
     font-size:18px
 }
 .icon-choices button.chosen {
@@ -1151,7 +1167,7 @@ button {
     background:#28283b;
     color:white;
     padding:11px 16px;
-    border-radius:10px;
+    border-radius:12px;
     font-size:11px;
     box-shadow:0 8px 30px #0002;
     transition:.25s;
@@ -1212,6 +1228,7 @@ button {
         padding:15px
     }
     .welcome-row h1,.page-heading h1 {
+    color:var(--text);
         font-size:27px
     }
 }
