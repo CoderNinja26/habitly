@@ -1,122 +1,78 @@
-
-// ==========================================
-// 1. APP SETTINGS
-// ==========================================
-
-// Name used to store app data in the browser
 const STORE_KEY = "habitflow_v1";
-
-// Motivational quotes
 const quotes = [
-    {
-        text: "The secret of getting ahead is getting started.",
-        author: "Mark Twain"
-    },
-    {
-        text: "It always seems impossible until it's done.",
-        author: "Nelson Mandela"
-    },
-    {
-        text: "Motivation gets you going. Habit is what keeps you going.",
-        author: "Jim Ryun"
-    }
+  {text:"Great things are done by a series of small things brought together.",author:"Vincent van Gogh"},
+  {text:"The secret of getting ahead is getting started.",author:"Mark Twain"},
+  {text:"We are what we repeatedly do. Excellence, then, is not an act, but a habit.",author:"Will Durant"},
+  {text:"Success is the sum of small efforts, repeated day in and day out.",author:"Robert Collier"},
+  {text:"It always seems impossible until it's done.",author:"Nelson Mandela"},
+  {text:"Your future is created by what you do today, not tomorrow.",author:"Robert Kiyosaki"},
+  {text:"Small disciplines repeated with consistency every day lead to great achievements.",author:"John C. Maxwell"},
+  {text:"You don't have to be extreme, just consistent.",author:"Unknown"},
+  {text:"Motivation gets you going. Habit is what keeps you going.",author:"Jim Ryun"},
+  {text:"The only way to do great work is to love what you do.",author:"Steve Jobs"}
 ];
-
-// Colors used for habit cards
-const colors = {
-    violet: "#f0efff",
-    blue: "#eaf4ff",
-    green: "#e9f8f1",
-    orange: "#fff2e7",
-    pink: "#fff0f6"
-};
-
-
-// ==========================================
-// 2. SELECT HTML ELEMENTS
-// ==========================================
-
-// Select one HTML element
-function $(selector) {
-    return document.querySelector(selector);
-}
-
-// Select multiple HTML elements
-function $$(selector) {
-    return document.querySelectorAll(selector);
-}
-
-
-// ==========================================
-// 3. APP VARIABLES
-// ==========================================
-
-// Load previously saved data
+const colors = {violet:"#f0efff",blue:"#eaf4ff",green:"#e9f8f1",orange:"#fff2e7",pink:"#fff0f6"};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const todayISO = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const parseDate = s => new Date(`${s}T12:00:00`);
+const dateISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const shiftDate = (date,n) => {const d=parseDate(date);d.setDate(d.getDate()+n);return dateISO(d)};
 let data = loadData();
-
-// Selected habit icon and color
-let selectedIcon = "📚";
-let selectedColor = "violet";
-
-// Other app settings
-let editingId = null;
-let currentFilter = "all";
-let period = "week";
-let featuredQuote = 0;
-let reminderTimer = null;
-
-
-// ==========================================
-// 4. LOAD DATA FROM LOCAL STORAGE
-// ==========================================
-
-function loadData() {
-
-    // Get saved data from browser
-    const savedData = localStorage.getItem(STORE_KEY);
-
-    // If data exists, convert JSON into JavaScript
-    if (savedData) {
-
-        try {
-            return JSON.parse(savedData);
-
-        } catch (error) {
-            console.log("Unable to load saved data");
-        }
-    }
-
-    // Default data for a new user
-    return {
-        habits: [],
-        favorites: [],
-        theme: "light",
-        reminderTime: "20:00",
-        reminders: false
-    };
-}
-
-
-// ==========================================
-// 5. SAVE DATA TO LOCAL STORAGE
-// ==========================================
-
-function save() {
-
-    // Convert JavaScript data into JSON text
-    const jsonData = JSON.stringify(data);
-
-    // Save data in the browser
-    localStorage.setItem(STORE_KEY, jsonData);
-}
-
-
-// ==========================================
-// 6. GENERATE UNIQUE HABIT ID
-// ==========================================
-
-function uid() {
-
-    // Generate a random ID for every habit
-    return Math.random().toString(36).slice(2, 10);
-}
+let selectedIcon="📚", selectedColor="violet", editingId=null, currentFilter="all", period="week", featuredQuote=0, reminderTimer=null;
+function loadData(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{habits:[],favorites:[],theme:"light",reminderTime:"20:00",reminders:false}}catch{return {habits:[],favorites:[],theme:"light",reminderTime:"20:00",reminders:false}}}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(data));}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function isScheduled(h,date){const day=parseDate(date).getDay();return h.frequency==="daily"||(h.frequency==="weekdays"&&day>=1&&day<=5)||(h.frequency==="weekends"&&(day===0||day===6))}
+function doneOn(h,date){return (h.completed||[]).includes(date)}
+function streakFor(h){let n=0,d=todayISO();if(!doneOn(h,d)&&!isScheduled(h,d))d=shiftDate(d,-1);else if(!doneOn(h,d))return 0;while(doneOn(h,d)){n++;d=shiftDate(d,-1)}return n}
+function longestStreak(h){const dates=[...(h.completed||[])].sort();let best=0,run=0,prev=null;for(const d of dates){run=prev&&shiftDate(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d}return best}
+function totalChecks(){return data.habits.reduce((n,h)=>n+(h.completed||[]).length,0)}
+function todayHabits(){return data.habits.filter(h=>isScheduled(h,todayISO()))}
+function completedToday(){return todayHabits().filter(h=>doneOn(h,todayISO())).length}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2300)}
+function setTheme(theme){data.theme=theme;document.body.classList.toggle("dark",theme==="dark");$("#themeToggle").textContent=theme==="dark"?"☀":"☾";save()}
+function showView(name){$$(".view").forEach(v=>v.classList.remove("active"));$(`#${name}View`).classList.add("active");$$(".nav-link[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#pageName").textContent=name==="quotes"?"Motivation corner":name.charAt(0).toUpperCase()+name.slice(1);$("#sidebar").classList.remove("open");renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+function renderHeader(){const d=new Date();$("#topDate").textContent=d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});$("#todayLabel").textContent=d.toLocaleDateString(undefined,{month:"short",day:"numeric"});const hr=d.getHours();$("#greeting").textContent=hr<12?"GOOD MORNING":hr<17?"GOOD AFTERNOON":"GOOD EVENING"}
+function renderStats(){const list=todayHabits(),done=completedToday(),pct=list.length?Math.round(done/list.length*100):0;$("#todayPercent").textContent=pct;$("#todayDone").textContent=`${done} of ${list.length}`;$("#todayProgressBar").style.width=pct+"%";$("#bestStreak").textContent=Math.max(0,...data.habits.map(streakFor));$("#totalChecks").textContent=totalChecks();$("#favoriteCount").textContent=data.favorites.length}
+function habitRow(h){const done=doneOn(h,todayISO());return `<div class="habit-row"><div class="habit-emoji" style="background:${colors[h.color]||colors.violet}">${h.icon}</div><div class="habit-info"><strong>${escapeHTML(h.name)}</strong><small>${h.frequency==="daily"?"Every day":h.frequency==="weekdays"?"Weekdays":"Weekends"} · ${done?"Completed today":"Make it happen today"}</small></div><span class="habit-streak">♨ ${streakFor(h)}d</span><button class="check-button ${done?"checked":""}" data-check="${h.id}" aria-label="${done?"Undo":"Complete"} ${escapeHTML(h.name)}">${done?"✓":""}</button></div>`}
+function renderDashboard(){const list=todayHabits();$("#todayHabitList").innerHTML=list.map(habitRow).join("");$("#emptyHabits").classList.toggle("hidden",data.habits.length>0);$("#todayHabitList").classList.toggle("hidden",list.length===0);const start=parseDate(todayISO());const dow=(start.getDay()+6)%7;const monday=shiftDate(todayISO(),-dow);$("#weekDays").innerHTML=Array.from({length:7},(_,i)=>{const d=shiftDate(monday,i),date=parseDate(d),scheduled=data.habits.filter(h=>isScheduled(h,d)),done=scheduled.filter(h=>doneOn(h,d)).length;return `<div class="day-cell ${d===todayISO()?"today":""}"><span>${date.toLocaleDateString(undefined,{weekday:"short"})}</span><strong>${date.getDate()}</strong><div class="day-dot ${scheduled.length&&done===scheduled.length?"done":""}"></div></div>`}).join("");}
+function renderHabits(){const list=data.habits.filter(h=>currentFilter==="all"||(currentFilter==="active"&&!doneOn(h,todayISO()))||(currentFilter==="done"&&doneOn(h,todayISO())));$("#habitCountLabel").textContent=`${data.habits.length} habit${data.habits.length===1?"":"s"}`;$("#allHabitsGrid").innerHTML=list.length?list.map(h=>`<article class="habit-card"><div class="habit-card-top"><div class="habit-emoji" style="background:${colors[h.color]||colors.violet}">${h.icon}</div><div class="habit-card-title"><strong>${escapeHTML(h.name)}</strong><small>${h.frequency==="daily"?"Every day":h.frequency==="weekdays"?"Weekdays":"Weekends"}</small></div><button class="more-button" data-edit="${h.id}" aria-label="Edit ${escapeHTML(h.name)}">···</button></div><div class="habit-card-bottom"><span>♨ <strong>${streakFor(h)} day streak</strong> · Best ${longestStreak(h)}d</span><div class="habit-card-actions"><button class="small-action" data-check="${h.id}">${doneOn(h,todayISO())?"Undo today":"✓ Done today"}</button><button class="small-action" data-delete="${h.id}">Delete</button></div></div></article>`).join(""):`<div class="empty-state"><div class="empty-icon">✦</div><h3>No habits in this view</h3><p>Create a habit or change your filter.</p><button class="primary-button" id="emptyAdd2">＋ Create a habit</button></div>`}
+function renderProgress(){const days=period==="week"?7:30, end=todayISO(),start=shiftDate(end,-(days-1));let counts=[],labels=[];for(let i=0;i<days;i++){const d=shiftDate(start,i),scheduled=data.habits.filter(h=>isScheduled(h,d)),done=scheduled.filter(h=>doneOn(h,d)).length;counts.push({done,total:scheduled.length});labels.push(parseDate(d).toLocaleDateString(undefined,{weekday:period==="week"?"short":undefined,day:period==="month"?"numeric":undefined,month:period==="month"?"short":undefined}))}const checks=counts.reduce((n,x)=>n+x.done,0),possible=counts.reduce((n,x)=>n+x.total,0);$("#periodRate").textContent=possible?Math.round(checks/possible*100):0;$("#periodChecks").textContent=checks;$("#periodLabel").textContent=period==="week"?"This week":"Last 30 days";$("#longestStreak").textContent=Math.max(0,...data.habits.map(longestStreak));$("#chartTitle").textContent=period==="week"?"Weekly activity":"Monthly activity";const shown=period==="week"?counts:counts.filter((_,i)=>i%2===0||i===29);const shownLabels=period==="week"?labels:labels.filter((_,i)=>i%2===0||i===29);const max=Math.max(1,...shown.map(x=>x.done));$("#barChart").innerHTML=shown.map((x,i)=>`<div class="bar-column"><span class="bar-value">${x.done}</span><div class="bar-track"><div class="bar-fill" style="height:${x.done/max*100}%"></div></div><span class="bar-label">${shownLabels[i]}</span></div>`).join("");const cells=[];for(let i=83;i>=0;i--){const d=shiftDate(end,-i),done=data.habits.filter(h=>doneOn(h,d)).length;const level=done===0?0:done===1?1:done<=3?2:done<=5?3:4;cells.push(`<div class="heat-cell level-${level}" title="${d}: ${done} completed"></div>`)}$("#heatmap").innerHTML=cells.join("")}
+function renderQuotes(){const q=quotes[featuredQuote];$("#featuredQuote").textContent=`“${q.text}”`;$("#featuredAuthor").textContent=`— ${q.author}`;$("#saveFeatured").textContent=data.favorites.some(x=>x.text===q.text)?"♥ Saved":"♡ Save quote";$("#favoritesList").innerHTML=data.favorites.length?data.favorites.map((q,i)=>`<div class="favorite-item"><button data-unfavorite="${i}" aria-label="Remove favorite">♥</button><p>“${escapeHTML(q.text)}”</p><small>— ${escapeHTML(q.author)}</small></div>`).join(""):`<div class="empty-favorites">Your saved quotes will show up here. Tap the heart on a quote that inspires you.</div>`;$("#favoriteLabel").textContent=`${data.favorites.length} saved`;$("#favoriteCount").textContent=data.favorites.length}
+function renderDailyQuote(){const idx=Math.floor(new Date().setHours(0,0,0,0)/86400000)%quotes.length,q=quotes[idx];$("#dailyQuote").textContent=q.text;$("#dailyAuthor").textContent="— "+q.author;$("#saveDailyQuote").classList.toggle("saved",data.favorites.some(x=>x.text===q.text));$("#saveDailyQuote").textContent=data.favorites.some(x=>x.text===q.text)?"♥":"♡"}
+function renderSettings(){$("#reminderTime").value=data.reminderTime||"20:00";$("#notificationStatus").textContent=data.reminders?`Reminders enabled for ${data.reminderTime}. Keep this app open to receive the reminder.`:"Notification permission not requested."}
+function renderAll(){renderHeader();renderStats();renderDashboard();renderHabits();renderProgress();renderQuotes();renderDailyQuote();renderSettings()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openModal(h=null){editingId=h?.id||null;selectedIcon=h?.icon||"📚";selectedColor=h?.color||"violet";$("#modalTitle").textContent=h?"Edit habit":"Create a habit";$("#habitName").value=h?.name||"";$("#habitFrequency").value=h?.frequency||"daily";$$("[data-icon]").forEach(b=>b.classList.toggle("chosen",b.dataset.icon===selectedIcon));$$("[data-color]").forEach(b=>b.classList.toggle("selected",b.dataset.color===selectedColor));$("#habitModal").classList.remove("hidden");$("#habitName").focus()}
+function closeModal(){$("#habitModal").classList.add("hidden")}
+function saveHabit(e){e.preventDefault();const name=$("#habitName").value.trim();if(!name)return;const existing=data.habits.find(h=>h.id===editingId);if(existing){Object.assign(existing,{name,icon:selectedIcon,color:selectedColor,frequency:$("#habitFrequency").value})}else{data.habits.push({id:uid(),name,icon:selectedIcon,color:selectedColor,frequency:$("#habitFrequency").value,completed:[],created:todayISO()})}save();closeModal();renderAll();toast(existing?"Habit updated":"Habit created. You've got this!")}
+function toggleCheck(id){const h=data.habits.find(x=>x.id===id);if(!h)return;const d=todayISO();h.completed=h.completed||[];h.completed=doneOn(h,d)?h.completed.filter(x=>x!==d):[...h.completed,d];save();renderAll();toast(doneOn(h,d)?"Habit completed — nice work!":"Check-in removed")}
+function deleteHabit(id){const h=data.habits.find(x=>x.id===id);if(!h||!confirm(`Delete "${h.name}" and its check-in history?`))return;data.habits=data.habits.filter(x=>x.id!==id);save();renderAll();toast("Habit deleted")}
+function nextQuote(){featuredQuote=(featuredQuote+1+Math.floor(Math.random()*(quotes.length-1)))%quotes.length;renderQuotes()}
+function saveQuote(q){if(data.favorites.some(x=>x.text===q.text)){data.favorites=data.favorites.filter(x=>x.text!==q.text);toast("Removed from favorites")}else{data.favorites.push(q);toast("Saved to your favorites")}save();renderQuotes();renderDailyQuote()}
+function scheduleReminder(){clearInterval(reminderTimer);if(!data.reminders||Notification.permission!=="granted")return;reminderTimer=setInterval(()=>{const now=new Date(),[hh,mm]=(data.reminderTime||"20:00").split(":").map(Number);if(now.getHours()===hh&&now.getMinutes()===mm&&now.getSeconds()<25){const key="habitflow_reminded_"+todayISO();if(!sessionStorage.getItem(key)){new Notification("A little HabitFlow reminder",{body:"Take a moment to check in with your habits. Small steps count!"});sessionStorage.setItem(key,"1")}}},15000)}
+async function enableReminders(){if(!("Notification"in window)){toast("This browser does not support notifications");return}const p=await Notification.requestPermission();if(p==="granted"){data.reminders=true;save();scheduleReminder();renderSettings();toast("Daily reminders enabled")}else toast("Notification permission was not granted")}
+function resetData(){if(!confirm("This will permanently remove all HabitFlow data saved in this browser. Continue?"))return;localStorage.removeItem(STORE_KEY);data=loadData();setTheme("light");renderAll();toast("Your local data has been reset")}
+document.addEventListener("click",e=>{const check=e.target.closest("[data-check]");if(check){toggleCheck(check.dataset.check);return}const edit=e.target.closest("[data-edit]");if(edit){openModal(data.habits.find(h=>h.id===edit.dataset.edit));return}const del=e.target.closest("[data-delete]");if(del){deleteHabit(del.dataset.delete);return}const unfav=e.target.closest("[data-unfavorite]");if(unfav){data.favorites.splice(Number(unfav.dataset.unfavorite),1);save();renderQuotes();renderDailyQuote();return}const nav=e.target.closest("[data-view]");if(nav){showView(nav.dataset.view);return}const go=e.target.closest("[data-goto]");if(go)showView(go.dataset.goto)});
+$("#addHabitTop").onclick=$("#addHabitPage").onclick=$("#emptyAdd").onclick=()=>openModal();
+$("#emptyAdd2")?.addEventListener("click",()=>openModal());
+$("#closeModal").onclick=$("#cancelModal").onclick=closeModal;
+$("#habitModal").addEventListener("click",e=>{if(e.target===$("#habitModal"))closeModal()});
+$("#habitForm").addEventListener("submit",saveHabit);
+$("#iconChoices").addEventListener("click",e=>{const b=e.target.closest("[data-icon]");if(!b)return;selectedIcon=b.dataset.icon;$$("[data-icon]").forEach(x=>x.classList.toggle("chosen",x===b))});
+$$("[data-color]").forEach(b=>b.addEventListener("click",()=>{selectedColor=b.dataset.color;$$("[data-color]").forEach(x=>x.classList.toggle("selected",x===b))}));
+$$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{currentFilter=b.dataset.filter;$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderHabits()}));
+$$("[data-period]").forEach(b=>b.addEventListener("click",()=>{period=b.dataset.period;$$("[data-period]").forEach(x=>x.classList.toggle("active",x===b));renderProgress()}));
+$("#themeToggle").onclick=()=>setTheme(data.theme==="dark"?"light":"dark");
+$("#settingsTheme").onclick=()=>setTheme(data.theme==="dark"?"light":"dark");
+$("#newQuote").onclick=()=>{const q=quotes[Math.floor(Math.random()*quotes.length)];$("#dailyQuote").textContent=q.text;$("#dailyAuthor").textContent="— "+q.author;$("#saveDailyQuote").dataset.quote=String(quotes.indexOf(q));$("#saveDailyQuote").classList.toggle("saved",data.favorites.some(x=>x.text===q.text));$("#saveDailyQuote").textContent=data.favorites.some(x=>x.text===q.text)?"♥":"♡"};
+$("#saveDailyQuote").onclick=()=>{const q=quotes[Number($("#saveDailyQuote").dataset.quote)]||quotes.find(x=>x.text===$("#dailyQuote").textContent)||quotes[0];saveQuote(q)};
+$("#randomQuote").onclick=nextQuote;
+$("#saveFeatured").onclick=()=>saveQuote(quotes[featuredQuote]);
+$("#enableNotifications").onclick=enableReminders;
+$("#reminderTime").onchange=e=>{data.reminderTime=e.target.value;save();scheduleReminder();renderSettings();toast("Reminder time saved")};
+$("#resetData").onclick=resetData;
+$("#menuButton").onclick=()=>$("#sidebar").classList.toggle("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+setTheme(data.theme||"light");renderAll();scheduleReminder();
